@@ -99,7 +99,7 @@ nav.tabs button[aria-selected="true"]{color:var(--accent);border-bottom-color:va
 .pt.sel{stroke:var(--orange);stroke-width:3}
 .linkbtn,a{color:var(--accent)}
 .kpi b{color:var(--accent)}
-.brand{display:flex;align-items:center;gap:10px;flex:none}.wordmark{font-family:"Assistant",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-weight:800;font-size:28px;line-height:1;letter-spacing:-.01em;color:#fff;white-space:nowrap}.wordmark span{color:#f29c1f}@media (max-width:480px){.wordmark{font-size:23px}}.rc-brand{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px}.rc-brand .wordmark{font-size:15px}@media (max-width:480px){.rc-brand .wordmark{font-size:13px}}
+.brand{display:flex;direction:ltr;align-items:center;gap:10px;flex:none}.wordmark{font-family:"Assistant",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-weight:800;font-size:28px;line-height:1;letter-spacing:-.01em;color:#5ccf4f;white-space:nowrap}.wordmark span{color:#f29c1f}@media (max-width:480px){.wordmark{font-size:23px}}.rc-brand{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px}.rc-brand .wordmark{font-size:15px}@media (max-width:480px){.rc-brand .wordmark{font-size:13px}}
 """
 
 # ---------- 1. inject into maps ----------
