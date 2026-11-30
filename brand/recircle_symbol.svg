@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 152 204" width="152" height="204" role="img" aria-label="ReCircle">
+  <title>ReCircle</title>
+  <defs><mask id="rc-ring-cut"><rect width="152" height="204" fill="#fff"/><path d="M20.5 109.7 A66 66 0 1 1 127.1 110.1 L73.5 183 Z" fill="#000" stroke="#000" stroke-width="15" stroke-linejoin="round"/><rect y="186" width="152" height="18" fill="#fff"/></mask></defs>
+  <path mask="url(#rc-ring-cut)" fill="#f29c1f" fill-rule="evenodd" d="M15 182 a59.5 16 0 1 0 119 0 a59.5 16 0 1 0 -119 0 Z M23.5 179 a51 9.5 0 1 0 102 0 a51 9.5 0 1 0 -102 0 Z"/>
+  <path fill="#1b921a" fill-rule="evenodd" stroke="#1b921a" stroke-width="2" stroke-linejoin="round" d="M20.5 109.7 A66 66 0 1 1 127.1 110.1 L73.5 183 Z M22 77 a52 52 0 1 0 104 0 a52 52 0 1 0 -104 0 Z"/>
+  <path d="M33.6 85.1 A41 41 0 0 1 105.4 51.6" fill="none" stroke="#f29c1f" stroke-width="10"/>
+  <path d="M102.5 27 L115 59 L86 56 Z" fill="#f29c1f" stroke="#f29c1f" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M33.6 85.1 A41 41 0 0 0 69.0 118.7" fill="none" stroke="#0f5c63" stroke-width="10"/>
+  <path d="M70 122 C63 96 84 74 118 71 C118 100 104 120 79 122 Z" fill="#269a1d"/>
+  <path d="M78 121 C84 105 93 93 105 85" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+</svg>
