@@ -54,7 +54,7 @@ function rcCard(r){
   return `<article class="rc-card" data-id="${rcEsc(r.id)}">
   <header class="rc-head"><div class="rc-head-txt"><h3 class="rc-name">${rcEsc(r.name)}</h3>
     <div class="rc-pills"><span class="rc-pill t">${rcEsc(RC_TYPE[r.type]||r.type||'')}</span><span class="rc-pill c">${rcEsc(RC_CAT[r.cat||'NONE'])}</span></div></div>
-    <div class="rc-brand"><div class="rc-logo"><img src="${RC_LOGO}" alt=""></div><span class="wordmark" dir="ltr" lang="en">Re<span>Circle</span></span></div></header>
+    <div class="rc-brand"><div class="rc-logo"><img src="${RC_LOGO}" alt=""></div><span class="wordmark" dir="ltr" lang="en"><span class="wm-o" aria-hidden="true">ReCircle</span><span class="wm-f">Re<span>Circle</span></span></span></div></header>
   <div class="rc-body">${r.desc?`<p class="rc-desc">${rcEsc(r.desc)}</p>`:'<p class="rc-desc ph">אין תיאור במקור המידע</p>'}
   <dl class="rc-grid">
     <div><dt>כתובת</dt>${v(r.addr)}</div>
@@ -73,7 +73,7 @@ def load(path):
 
 
 # ---------- brand theme (applies the card's look to the whole UI) ----------
-HDR_LOGO = '<div class="brand"><div class="rc-logo hdr-logo"><img src="' + LOGO + '" alt=""></div><span class="wordmark" dir="ltr" lang="en">Re<span>Circle</span></span></div>'
+HDR_LOGO = '<div class="brand"><div class="rc-logo hdr-logo"><img src="' + LOGO + '" alt=""></div><span class="wordmark" dir="ltr" lang="en"><span class="wm-o" aria-hidden="true">ReCircle</span><span class="wm-f">Re<span>Circle</span></span></span></div>'
 THEME_CSS = r"""
 /* ---- ReCircle brand theme: same palette, logo and type as the info card ---- */
 :root{--brand:#0f5c63;--brand-ink:#fff;--orange:#f29c1f;--orange-ink:#1f1a10;--bg:#eef2f0;--accent:#0f5c63;--accent-ink:#fff;--line:#dde3e0;--r:18px;
@@ -99,7 +99,7 @@ nav.tabs button[aria-selected="true"]{color:var(--accent);border-bottom-color:va
 .pt.sel{stroke:var(--orange);stroke-width:3}
 .linkbtn,a{color:var(--accent)}
 .kpi b{color:var(--accent)}
-.brand{display:flex;direction:ltr;align-items:center;gap:10px;flex:none}.wordmark{font-family:"Assistant",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-weight:800;font-size:28px;line-height:1;letter-spacing:-.01em;color:#1b921a;white-space:nowrap;padding:6px;text-shadow:4.5px 0.0px 0 #fff,4.3px 1.2px 0 #fff,3.9px 2.2px 0 #fff,3.2px 3.2px 0 #fff,2.3px 3.9px 0 #fff,1.2px 4.3px 0 #fff,0.0px 4.5px 0 #fff,-1.2px 4.3px 0 #fff,-2.2px 3.9px 0 #fff,-3.2px 3.2px 0 #fff,-3.9px 2.2px 0 #fff,-4.3px 1.2px 0 #fff,-4.5px 0.0px 0 #fff,-4.3px -1.2px 0 #fff,-3.9px -2.2px 0 #fff,-3.2px -3.2px 0 #fff,-2.3px -3.9px 0 #fff,-1.2px -4.3px 0 #fff,-0.0px -4.5px 0 #fff,1.2px -4.3px 0 #fff,2.3px -3.9px 0 #fff,3.2px -3.2px 0 #fff,3.9px -2.3px 0 #fff,4.3px -1.2px 0 #fff}.wordmark span{color:#f29c1f}@media (max-width:480px){.wordmark{font-size:23px}}.rc-brand{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px}.rc-brand .wordmark{font-size:15px;padding:3px;text-shadow:3.0px 0.0px 0 #fff,2.8px 1.1px 0 #fff,2.1px 2.1px 0 #fff,1.1px 2.8px 0 #fff,0.0px 3.0px 0 #fff,-1.1px 2.8px 0 #fff,-2.1px 2.1px 0 #fff,-2.8px 1.1px 0 #fff,-3.0px 0.0px 0 #fff,-2.8px -1.1px 0 #fff,-2.1px -2.1px 0 #fff,-1.1px -2.8px 0 #fff,-0.0px -3.0px 0 #fff,1.1px -2.8px 0 #fff,2.1px -2.1px 0 #fff,2.8px -1.1px 0 #fff}@media (max-width:480px){.rc-brand .wordmark{font-size:13px}}
+.brand{display:flex;direction:ltr;align-items:center;gap:10px;flex:none}.wordmark{font-family:"Assistant",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-weight:800;font-size:28px;line-height:1;letter-spacing:-.01em;color:#1b921a;white-space:nowrap;padding:6px;text-shadow:4.5px 0.0px 0 #fff,4.3px 1.2px 0 #fff,3.9px 2.2px 0 #fff,3.2px 3.2px 0 #fff,2.3px 3.9px 0 #fff,1.2px 4.3px 0 #fff,0.0px 4.5px 0 #fff,-1.2px 4.3px 0 #fff,-2.2px 3.9px 0 #fff,-3.2px 3.2px 0 #fff,-3.9px 2.2px 0 #fff,-4.3px 1.2px 0 #fff,-4.5px 0.0px 0 #fff,-4.3px -1.2px 0 #fff,-3.9px -2.2px 0 #fff,-3.2px -3.2px 0 #fff,-2.3px -3.9px 0 #fff,-1.2px -4.3px 0 #fff,-0.0px -4.5px 0 #fff,1.2px -4.3px 0 #fff,2.3px -3.9px 0 #fff,3.2px -3.2px 0 #fff,3.9px -2.3px 0 #fff,4.3px -1.2px 0 #fff}.wordmark span{color:#f29c1f}.wordmark{display:inline-grid}.wordmark>span{grid-area:1/1}.wordmark .wm-o{color:#fff}.wordmark .wm-f{color:#1b921a}.wordmark .wm-f,.wordmark .wm-f span{text-shadow:none}@media (max-width:480px){.wordmark{font-size:23px}}.rc-brand{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px}.rc-brand .wordmark{font-size:15px;padding:3px;text-shadow:3.0px 0.0px 0 #fff,2.8px 1.1px 0 #fff,2.1px 2.1px 0 #fff,1.1px 2.8px 0 #fff,0.0px 3.0px 0 #fff,-1.1px 2.8px 0 #fff,-2.1px 2.1px 0 #fff,-2.8px 1.1px 0 #fff,-3.0px 0.0px 0 #fff,-2.8px -1.1px 0 #fff,-2.1px -2.1px 0 #fff,-1.1px -2.8px 0 #fff,-0.0px -3.0px 0 #fff,1.1px -2.8px 0 #fff,2.1px -2.1px 0 #fff,2.8px -1.1px 0 #fff}@media (max-width:480px){.rc-brand .wordmark{font-size:13px}}
 """
 
 # ---------- 1. inject into maps ----------
