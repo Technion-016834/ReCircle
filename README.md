@@ -46,6 +46,7 @@
 | מפת כל הרשומות (v0.1) | https://alonfruend.github.io/Project-X/maps/recircle_map.html |
 | מפת שווקי וינטג׳ | https://alonfruend.github.io/Project-X/maps/vintage_map.html |
 | גלריית כרטיסי מידע | https://alonfruend.github.io/Project-X/maps/cards/recircle_cards.html |
+| **כל הקוד במחברת Jupyter אחת** | [`ReCircle.ipynb`](ReCircle.ipynb) |
 
 ## איך זה עובד
 
@@ -258,6 +259,14 @@ S1 = GIS עירוני, S2 = כתבה או אתר תוכן, S3 = לוח אירו�
 
 המתודולוגיה המלאה נמצאת ב-[`data/screening/METHODOLOGY_screening.md`](data/screening/METHODOLOGY_screening.md).
 
+### הקשר בין האתרים שמצאנו, הפסילה שלהם והקטגוריות
+
+ניתוח שעוקב אחרי כל 2,128 האתרים שנבדקו: מאיפה הגיעו, אם אושרו או נפסלו ולמה, ולאיזו מבין 7 הקטגוריות נכנסו. כולל טבלאות, מפות חום וסקריפט שמשחזר הכול. אין בו תוצאות של מודל, כי עוד לא אומן מודל.
+
+**ממצאים מרכזיים:** המקור כמעט קובע את הקטגוריה (Cramér's V = 0.64), למשל 84 מתוך 108 אתרי התיקון הגיעו משכבת GIS אחת. מתוך 1,167 חנויות OSM בעיר אושרו רק 2.2%. התגית לבדה טועה דווקא ביד שנייה ובהצלת מזון, כי שם סוג העסק לא מעיד על הפעילות.
+
+פירוט מלא: [`analysis/match_category/README.md`](analysis/match_category/README.md)
+
 
 ## מגבלות
 
@@ -276,6 +285,7 @@ TODO: למלא אחרי המימוש (M3)
 
 ```
 Project-X/
+├── ReCircle.ipynb              כל הקוד של הפרויקט במחברת אחת, לפי סדר הבנייה
 ├── index.html                  דף הכניסה של GitHub Pages (מפנה לדשבורד)
 ├── CLAUDE.md                   הקשר לסוכני Claude Code שעובדים על הריפו
 ├── notebooks/
@@ -293,9 +303,12 @@ Project-X/
 │   ├── vintage/                 שווקי וינטג׳ ויד שנייה בתל אביב
 │   ├── osm_offline/             חילוץ OSM לא-מקוון (רחובות ומים) + embed_streets.py
 │   └── recommender/             דשבורד ההמלצות, records.json, osm_bg.json, routing.json וסקריפטי הבנייה
+├── analysis/
+│   └── match_category/          הקשר בין האתרים שמצאנו, הפסילה והקטגוריות (סקריפט, טבלאות וגרפים)
 ├── maps/
 │   ├── recircle_map.html        מפת כל הרשומות (v0.1)
 │   ├── vintage_map.html         מפת שווקי וינטג׳
+│   ├── originals/               המפות לפני הטמעת הרחובות (קלט למחברת ReCircle.ipynb)
 │   └── cards/                   גלריית כרטיסי מידע ולוגו
 └── docs/
     ├── data_check.html          ארטיפקט בדיקת הנתונים (M2)
@@ -320,6 +333,15 @@ jupyter notebook notebooks/EDA_ReCircle.ipynb
 ```
 
 אחרי שהמחברת נפתחת מריצים Restart and Run All. ב-VS Code אפשר לפתוח את המחברת ישירות ולבחור את הקרנל של `.venv`.
+
+**הרצת כל הקוד במחברת אחת:** [`ReCircle.ipynb`](ReCircle.ipynb) מריצה את כל קוד הבנייה לפי הסדר, עם הסבר בעברית לכל שלב: מאגר v0.2, יומן הסינון, `records.json`, הטמעת הרחובות במפות, כרטיסי המידע, שכבות המפה של הדשבורד, ניתוח האתרים מול הפסילה והקטגוריות, ומסנן מקיים / לא מקיים (Baseline מול כלל, עם scikit-learn).
+
+```bash
+pip install pandas openpyxl matplotlib pillow scikit-learn jupyter
+jupyter notebook ReCircle.ipynb    # ואז Restart and Run All
+```
+
+ההרצה לוקחת פחות מדקה ולא צריכה רשת. הפלטים נכתבים ל-`notebook_outputs/` (לא נשמר בגיט), ובסוף המחברת יש טבלה שמשווה כל פלט לקובץ שבריפו: 17 קבצים זהים בייט-לבייט, 2 קובצי Excel זהים בתוכן, ו-3 קובצי HTML של המפות שקיבלו אחר כך שינויי עיצוב ישירות ב-HTML. הסקריפטים המקוריים נשארו במקומם.
 
 **עדכון המספרים של בדיקת הנתונים** (אחרי שינוי בנתונים):
 
