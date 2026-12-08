@@ -144,7 +144,7 @@
 [`ReCircle.ipynb`](ReCircle.ipynb) מריצה את כל הקוד של הפרויקט לפי סדר הבנייה: מאגר v0.2, יומן הסינון, `records.json`, הטמעת הרחובות במפות, כרטיסי המידע, שכבות המפה של הדשבורד, וניתוח הקשר בין האתרים שמצאנו, הפסילה והקטגוריות. כל שלב מוסבר בעברית.
 
 ```bash
-pip install pandas openpyxl matplotlib pillow jupyter
+pip install pandas openpyxl matplotlib pillow scikit-learn jupyter
 jupyter notebook ReCircle.ipynb    # ואז Run All
 ```
 
