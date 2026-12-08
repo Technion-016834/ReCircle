@@ -15,3 +15,7 @@ python data/ground_truth/read_ground_truth.py
 הסקריפט כותב `ground_truth_v0.2.csv` ו-`ground_truth_osm.csv` ומדפיס accuracy, macro-F1, מטריצת בלבול ודוח לכל קטגוריה (scikit-learn), גם עבור הקטגוריה הנוכחית מול האמת וגם עבור החלטת הסינון מול האמת. עובד עם pandas 1.0 ו-sklearn 0.22.
 
 בניית הגיליון מחדש (מוחק תיוג קיים, לא להריץ על קובץ מלא): `python data/ground_truth/build_labeling_sheet.py`.
+
+## מצב (8.12.2026)
+שימי תייג 200 מתוך 303 רשומות v0.2 (RC-0001 עד RC-0200); גיליון OSM עוד לא תויג. התוויות נשמרו ב-`ground_truth_v0.2.csv`.
+התיוג הנוכחי (`Primary_Category`) מול האמת על 200 השורות: accuracy 0.875, macro-F1 0.595. רוב אי-ההסכמה: 15 בעלי מלאכה שסומנו REPAIR ושימי קבע ECO_ART.
