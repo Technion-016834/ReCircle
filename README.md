@@ -15,6 +15,7 @@
 | מפת כל הרשומות (v0.1) | https://alonfruend.github.io/Project-X/maps/recircle_map.html |
 | מפת שווקי וינטג׳ | https://alonfruend.github.io/Project-X/maps/vintage_map.html |
 | גלריית כרטיסי מידע | https://alonfruend.github.io/Project-X/maps/cards/recircle_cards.html |
+| **כל הקוד במחברת Jupyter אחת** | [`ReCircle.ipynb`](ReCircle.ipynb) |
 
 > קישורי `alonfruend.github.io` יעבדו אחרי ש-GitHub Pages יופעל בריפו (Settings ← Pages ← Deploy from a branch ← `main` ← `/ (root)`). עד אז אפשר להשתמש בקישור ה-Artifact, או להריץ מקומית (ראו למטה).
 
@@ -116,6 +117,7 @@
 ## מבנה הריפו
 
 ```
+├── ReCircle.ipynb              כל הקוד של הפרויקט במחברת אחת, לפי סדר הבנייה
 ├── index.html                  דף הכניסה של GitHub Pages (מפנה לדשבורד)
 ├── data/
 │   ├── recircle_dataset_v0.1.csv / .xlsx   מאגר v0.1 (268 רשומות)
@@ -130,11 +132,23 @@
 ├── maps/
 │   ├── recircle_map.html        מפת כל הרשומות (v0.1)
 │   ├── vintage_map.html         מפת שווקי וינטג׳
+│   ├── originals/               המפות לפני הטמעת הרחובות (קלט למחברת)
 │   └── cards/                   גלריית כרטיסי מידע ולוגו
 └── docs/
     ├── spec_v0.1.md             מסמך האפיון הראשוני (6 קטגוריות, לפני הטקסונומיה של v0.2)
     └── ReCircle_presentation.pptx
 ```
+
+## כל הקוד במחברת אחת
+
+[`ReCircle.ipynb`](ReCircle.ipynb) מריצה את כל הקוד של הפרויקט לפי סדר הבנייה: מאגר v0.2, יומן הסינון, `records.json`, הטמעת הרחובות במפות, כרטיסי המידע, שכבות המפה של הדשבורד וניתוח הקשר בין ההתאמות לקטגוריות. כל שלב מוסבר בעברית.
+
+```bash
+pip install pandas openpyxl matplotlib pillow jupyter
+jupyter notebook ReCircle.ipynb    # ואז Run All
+```
+
+ההרצה לוקחת פחות מדקה ולא צריכה רשת. הפלטים נכתבים ל-`notebook_outputs/` (לא נשמר בגיט), ובסוף המחברת יש טבלה שמשווה כל פלט לקובץ שבריפו: 18 קבצים זהים בייט-לבייט, 2 קובצי Excel זהים בתוכן, ו-3 קובצי HTML של המפות שקיבלו אחר כך שינויי עיצוב ישירות ב-HTML. הסקריפטים המקוריים נשארו במקומם.
 
 ## הרצה מקומית
 

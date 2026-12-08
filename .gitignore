@@ -3,3 +3,5 @@ __pycache__/
 *_backup_*.html
 .DS_Store
 ~$*
+notebook_outputs/
+.ipynb_checkpoints/
