@@ -9,6 +9,7 @@ ReCircle: a platform for finding sustainable / circular-economy places in Tel Av
 - Multi-class text classification. Target `y` = `Primary_Category` (7 classes: REPAIR, NATURE_COMMUNITY, SECOND_HAND, SHARING, ECO_ART, FOOD_RESCUE, SUSTAINABLE_SHOPPING).
 - Input: `Name`, `Description_ML` (NOT `Description`: it carries GIS layer labels that reveal the class), `Services`.
 - Baseline to beat: 32.0% accuracy (always REPAIR, 97/303); macro-F1 0.07.
+- Stricter baseline (the one M3 works against): `scripts/keyword_rule.py`, hand-written keyword lists per class, most hits wins, ties by PRIORITY order, no hit -> REPAIR. 87.5% acc / macro-F1 0.81 overall, 73.4% / 0.69 on rich text. The lists are fixed: do not tune them on the data (that would leak the test set); if they change, rerun the notebook and `data_summary.py` and update the README tables. Report accuracy, macro-F1, balanced accuracy and Cohen's kappa, overall and on rich text.
 - Leakage columns, never use as features: `Subcategory`, `Subcategory_v01`, `Category`, `Activity_Type`, `Source_Name`, `Area`, `Labeling_Note`, `Verification_Status`, `Attribute_Evidence`.
 - 167/303 rows share an identical `Description_ML` with another row (GIS/OSM templates). Always split train/test by group (identical text and `Entity_Group`), and report accuracy + macro-F1 separately on `Text_Quality` rich vs thin.
 

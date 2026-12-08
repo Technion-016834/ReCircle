@@ -11,7 +11,7 @@ grouped-split text signal check, using the same rules as notebooks/EDA_ReCircle.
 Usage (from the repo root):
     python scripts/data_summary.py
 Writes reports/data_summary.json and refreshes the data block inside docs/data_check.html.
-Needs pandas, numpy, scipy, scikit-learn.
+Needs pandas, numpy, scipy, scikit-learn. Uses scripts/keyword_rule.py for the keyword baseline.
 """
 import json
 import os
@@ -100,6 +100,22 @@ def main():
     pred = cross_val_predict(model, X, y, groups=df["Description_ML"].factorize()[0], cv=GroupKFold(5))
     rich = df["Text_Quality"].str.startswith("rich").values
 
+    # --- keyword-rule baseline (scripts/keyword_rule.py) + extra metrics ---
+    import sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import keyword_rule as kr
+    from sklearn.metrics import balanced_accuracy_score, cohen_kappa_score
+    kw, kw_hit = kr.predict(df)
+    kw, kw_hit = np.array(kw), np.array(kw_hit)
+    yv = y.values
+    majority = np.array([yc.index[0]] * len(yv))
+
+    def metrics(t, p):
+        return {"accuracy_pct": round(accuracy_score(t, p) * 100, 1),
+                "macro_f1": round(f1_score(t, p, average="macro"), 2),
+                "balanced_acc_pct": round(balanced_accuracy_score(t, p) * 100, 1),
+                "kappa": round(cohen_kappa_score(t, p), 2)}
+
     summary = {
         "dataset": "data/v0.2/recircle_dataset_v0.2.csv",
         "target": Y,
@@ -126,6 +142,13 @@ def main():
                      "oldest_source": str(pub.min().date())},
         "association": assoc,
         "leakage_columns": LEAK,
+        "baselines": {
+            "majority": {"all": metrics(yv, majority), "rich": metrics(yv[rich], majority[rich])},
+            "keyword_rule": {"all": metrics(yv, kw), "rich": metrics(yv[rich], kw[rich]),
+                             "no_keyword_matched": int((~kw_hit).sum()),
+                             "keywords_per_class": {c: len(v) for c, v in kr.KEYWORDS.items()}},
+            "text_model": {"all": metrics(yv, pred), "rich": metrics(yv[rich], pred[rich])},
+        },
         "signal": {"accuracy_pct": round(accuracy_score(y, pred) * 100, 1),
                    "macro_f1": round(f1_score(y, pred, average="macro"), 2),
                    "rich_n": int(rich.sum()),
