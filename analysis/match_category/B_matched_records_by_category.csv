@@ -1,8 +1,0 @@
-profile,REPAIR,NATURE_COMMUNITY,SECOND_HAND,SHARING,ECO_ART,FOOD_RESCUE,SUSTAINABLE_SHOPPING
-persona:student,89,0,40,30,0,15,0
-persona:young,89,0,40,0,8,0,9
-persona:family,0,72,40,30,0,15,0
-persona:senior,89,72,0,30,0,15,0
-neutral:budget=low,89,72,40,30,8,15,9
-neutral:budget=mid,89,72,40,30,8,15,9
-neutral:budget=any,89,72,40,30,8,15,9

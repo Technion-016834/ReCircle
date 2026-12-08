@@ -1,0 +1,10 @@
+Domain,REPAIR,SECOND_HAND,FOOD_RESCUE,REVIEW (R1),X1 new goods only,X2 regular food retail,"X3 service, no life extension",X4 motor vehicles,X5 mall / inactive,X6 not enough info,Total
+Second-hand / antiques,0,5,0,0,0,0,0,0,0,0,5
+"Clothing, shoes, accessories",1,3,0,0,183,0,0,0,0,0,187
+Repair crafts,8,0,0,0,0,0,0,0,0,0,8
+Bicycles,5,0,0,0,33,0,0,0,0,0,38
+Food retail,0,0,4,4,0,485,0,0,0,0,493
+Personal & other services,0,0,0,1,0,0,125,0,0,0,126
+Motor vehicles,0,0,0,0,0,0,0,45,0,0,45
+"Other goods (home, electronics, books...)",0,0,0,0,241,0,0,0,0,0,241
+Mall / vacant / untyped,0,0,0,3,0,0,0,0,19,2,24
