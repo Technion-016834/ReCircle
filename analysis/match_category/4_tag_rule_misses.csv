@@ -1,0 +1,7 @@
+Screen_ID,Name,Business_Type,Rule_Only_Decision,Decision,Category,In_ReCircle_v0_2,Label_Method,Evidence
+OSM-n4914006054,פלאשבק,shop=clothes,EXCLUDE,INCLUDE,SECOND_HAND,RC-0233,cross_source,shop=clothes; RC-0233
+OSM-n5604815953,Chelsy True Closet,shop=clothes,EXCLUDE,INCLUDE,SECOND_HAND,RC-0227,cross_source,shop=clothes; RC-0227
+OSM-n11178717348,באשר פרומז'רי,shop=cheese,EXCLUDE,INCLUDE,FOOD_RESCUE,RC-0249,cross_source,shop=cheese; RC-0249
+OSM-n11681537419,בוטיק סנטרל,shop=pastry,EXCLUDE,INCLUDE,FOOD_RESCUE,RC-0243,cross_source,shop=pastry; RC-0243
+OSM-n12116946545,בוטיק סנטרל,shop=pastry,EXCLUDE,INCLUDE,FOOD_RESCUE,RC-0243,cross_source,shop=pastry; RC-0243
+OSM-n13895634189,בוטיק סנטרל,shop=pastry,EXCLUDE,INCLUDE,FOOD_RESCUE,RC-0243,cross_source,shop=pastry; RC-0243
