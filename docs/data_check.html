@@ -1,0 +1,163 @@
+<title>ReCircle Data Check</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a data check that a lecturer grades and a team builds on
+   IDEA the municipal recycling sign: deep bin-green fields, white lettering, one sharp warning red
+   PICTURE the class bars of y with the 32% baseline line cutting through, beside the signal gauge
+   COLOUR white ground, ink #0f1f17, recycling green #0a7a45, leaf #7cc49a, warning red #d8341e
+   TYPE Rubik 800 display + Assistant text (both carry Hebrew)
+   LAYOUT laptop: green band with title + 4 figures, then y chart | leakage chart side by side; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1410);--ink:light-dark(#0f1f17,#e8f2ec);--mute:light-dark(#4b5d53,#9fb5a8);--line:light-dark(#dfe8e2,#1f2f27);--g:light-dark(#0a7a45,#3fbf7f);--leaf:light-dark(#7cc49a,#2e7d55);--red:light-dark(#d8341e,#ff6a4f);--band:#07603a;--soft:light-dark(#f1f7f3,#121d17)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Assistant,"Segoe UI",Arial,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--band);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.4rem)}
+h1{font:800 clamp(30px,4.6vw,50px)/1.05 Rubik,Arial,sans-serif;letter-spacing:-.02em;margin:0 0 12px;max-width:20ch}
+h2{font:700 24px/1.2 Rubik,Arial,sans-serif;margin:0 0 6px}
+.lede{font-size:17px;max-width:62ch;margin:0;color:#d6efe1}
+.lede b{color:#fff}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:0;margin-top:28px;border-top:1px solid #ffffff40}
+.fg{padding:14px 0 0 18px}
+.fg .v{font:800 clamp(30px,4vw,44px)/1 Rubik,Arial,sans-serif;white-space:nowrap}
+.fg .l{font-size:14px;color:#cfe9da;margin-top:4px}
+.fg.hot .v{color:#ffd9cf}
+.grid2{display:grid;gap:clamp(24px,4vw,56px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:880px){.grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.sub{color:var(--mute);font-size:15px;margin:0 0 16px}
+.bars{display:grid;gap:7px}
+.row{display:grid;grid-template-columns:minmax(7.5em,11em) minmax(0,1fr) 4.6em;align-items:center;gap:10px;font-size:14px}
+.row .nm{line-height:1.2}
+.row .nm small{display:block;color:var(--mute);font-size:13px;direction:ltr;text-align:right}
+.track{position:relative;height:22px;background:var(--soft);border-radius:2px}
+.fill{position:absolute;inset-block:0;right:0;background:var(--g);border-radius:2px}
+.fill.leak{background:var(--red)}
+.fill.weak{background:var(--leaf)}
+.val{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:left;direction:ltr}
+.base{position:absolute;inset-block:-5px;width:0;border-right:2px dashed var(--ink)}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mute);margin-top:12px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-left:6px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:right;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;color:var(--mute);font-size:14px}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700}
+code{font-family:Consolas,monospace;font-size:.9em;direction:ltr;unicode-bidi:embed;overflow-wrap:anywhere}
+.insight{background:var(--soft);border-right:5px solid var(--g);padding:18px 20px;font-size:17px;margin:0}
+.insight b{color:var(--g)}
+.two{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:880px){.two{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}}
+.gauge{display:grid;gap:12px}
+.gl{display:flex;justify-content:space-between;font-size:14px;margin-bottom:3px}
+.foot{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+a{color:var(--g)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:600}.row{grid-template-columns:minmax(6.5em,8em) minmax(0,1fr) 4.2em}}
+</style>
+
+<div dir="rtl">
+<section class="band hero"><div class="wrap">
+  <h1 id="headline">הטקסט של המקום מנבא את הקטגוריה שלו</h1>
+  <p class="lede" id="lede"></p>
+  <div class="figs" id="figs"></div>
+</div></section>
+
+<section class="band"><div class="wrap grid2">
+  <div>
+    <h2>ה-y לא מאוזן: מחלקה אחת היא שליש מהנתונים</h2>
+    <p class="sub" id="ysub"></p>
+    <div class="bars" id="ybars"></div>
+    
+  </div>
+  <div>
+    <h2>הקשרים החזקים ביותר ל-y הם דליפה</h2>
+    <p class="sub">Cramér's V (עמודה קטגורית) או η (עמודה מספרית) מול <code>Primary_Category</code>. 0 = אין קשר, 1 = העמודה קובעת את ה-y.</p>
+    <div class="bars" id="abars"></div>
+    <div class="key"><span><i class="sw" style="background:var(--red)"></i>דליפה: יוצאת מהמודל</span><span><i class="sw" style="background:var(--g)"></i>לגיטימית</span></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>ארבע השאלות על הנתונים</h2>
+  <p class="sub">התשובות אחרי הניקוי. המקור: <code id="src"></code></p>
+  <div class="scroll"><table class="stack"><thead><tr><th>שאלה</th><th>תשובה</th></tr></thead><tbody id="q4"></tbody></table></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap two">
+  <div>
+    <h2>איכות: מה תיקנו ומה נשאר</h2>
+    <p class="sub">הניקוי נעשה בזיכרון. קובץ הנתונים עצמו לא השתנה.</p>
+    <div class="scroll"><table class="stack"><thead><tr><th>שלב</th><th>על מה</th><th>תוצאה</th></tr></thead><tbody id="clean"></tbody></table></div>
+    <p class="sub" style="margin-top:16px" id="dupnote"></p>
+  </div>
+  <div>
+    <h2>בדיקת סיגנל</h2>
+    <p class="sub">TF-IDF על אותיות ולוגיסטית רגרסיה על שם, תיאור ושירותים. 5 קיפולים, וטקסט זהה אף פעם לא נמצא גם באימון וגם בבדיקה.</p>
+    <div class="gauge" id="gauge"></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <p class="insight" id="insight"></p>
+</div></section>
+
+<footer class="band foot"><div class="wrap">
+  ReCircle · קורס 160834, הטכניון · שימי פריש ואלון פרוינד · המספרים מופקים על ידי <code>scripts/data_summary.py</code> מתוך המאגר, ומחברת ה-EDA המלאה נמצאת ב-<a href="https://github.com/alonfruend/Project-X/blob/main/notebooks/EDA_ReCircle.ipynb">notebooks/EDA_ReCircle.ipynb</a>.
+</div></footer>
+</div>
+
+<script>
+{
+const D = /*DATA*/{"dataset": "data/v0.2/recircle_dataset_v0.2.csv", "target": "Primary_Category", "rows": 303, "cols_raw": 44, "cols_clean": 41, "classes": [{"class": "REPAIR", "n": 97, "pct": 32.0}, {"class": "NATURE_COMMUNITY", "n": 80, "pct": 26.4}, {"class": "SECOND_HAND", "n": 52, "pct": 17.2}, {"class": "SHARING", "n": 32, "pct": 10.6}, {"class": "ECO_ART", "n": 16, "pct": 5.3}, {"class": "FOOD_RESCUE", "n": 15, "pct": 5.0}, {"class": "SUSTAINABLE_SHOPPING", "n": 11, "pct": 3.6}], "baseline": {"class": "REPAIR", "accuracy_pct": 32.0, "macro_f1": 0.07}, "imbalance_ratio": 8.8, "missing_key_cols": 0, "cols_over_50pct_missing": 15, "missing_top": [{"column": "Audience", "pct": 95.4}, {"column": "Audience_Status", "pct": 95.4}, {"column": "Department", "pct": 95.4}, {"column": "Department_Status", "pct": 95.4}, {"column": "Merged_From", "pct": 89.8}, {"column": "Price_Level", "pct": 88.4}, {"column": "Price_Level_Status", "pct": 88.4}, {"column": "Price", "pct": 84.5}, {"column": "Name_EN", "pct": 83.8}, {"column": "Event_Date", "pct": 81.2}, {"column": "Attribute_Evidence", "pct": 81.2}, {"column": "Opening_Hours", "pct": 79.5}], "cleaning": [{"step": "Drop fully empty columns", "detail": "Short_Description, Last_Verified, Predicted_Category", "effect": "-3 columns"}, {"step": "UNKNOWN -> missing", "detail": "Audience, Audience_Status, Department, Department_Status, Price_Level, Price_Level_Status, Location_Mode", "effect": "1,209 values"}, {"step": "Strip whitespace", "detail": "all text columns", "effect": "0 rows"}, {"step": "Rows removed", "detail": "no duplicate rows, every record is a real place", "effect": "303 rows kept"}], "duplicates": {"full_rows": 0, "record_id": 0, "name": 2, "rows_sharing_description": 167, "unique_descriptions": 155, "top_templates": [{"text": "מתפרה - בעל מלאכה ומתקן", "rows": 29}, {"text": "גינה קהילתית באזור מרכז של העיר", "rows": 24}, {"text": "סנדלר - בעל מלאכה ומתקן", "rows": 17}, {"text": "שען - בעל מלאכה ומתקן", "rows": 11}, {"text": "רפד - בעל מלאכה ומתקן", "rows": 11}]}, "outliers": {"with_coords": 252, "outside_tlv": 0, "sources_before_2022": 24, "oldest_source": "2015-10-22"}, "association": [{"column": "Subcategory", "measure": "Cramer's V", "value": 1.0, "leakage": true}, {"column": "Source_Name", "measure": "Cramer's V", "value": 0.86, "leakage": true}, {"column": "Category", "measure": "Cramer's V", "value": 0.82, "leakage": true}, {"column": "has_services", "measure": "Cramer's V", "value": 0.82, "leakage": false}, {"column": "Verification_Status", "measure": "Cramer's V", "value": 0.72, "leakage": true}, {"column": "has_coords", "measure": "Cramer's V", "value": 0.72, "leakage": false}, {"column": "Record_Type", "measure": "Cramer's V", "value": 0.68, "leakage": false}, {"column": "Text_Quality", "measure": "Cramer's V", "value": 0.67, "leakage": false}, {"column": "desc_len", "measure": "eta", "value": 0.67, "leakage": false}, {"column": "Activity_Type", "measure": "Cramer's V", "value": 0.64, "leakage": true}, {"column": "Source_Type", "measure": "Cramer's V", "value": 0.43, "leakage": false}, {"column": "Area", "measure": "Cramer's V", "value": 0.37, "leakage": true}, {"column": "Price_Level", "measure": "Cramer's V", "value": 0.37, "leakage": false}, {"column": "Longitude", "measure": "eta", "value": 0.36, "leakage": false}, {"column": "Location_Mode", "measure": "Cramer's V", "value": 0.26, "leakage": false}, {"column": "Latitude", "measure": "eta", "value": 0.24, "leakage": false}], "leakage_columns": ["Subcategory", "Subcategory_v01", "Category", "Activity_Type", "Source_Name", "Area", "Labeling_Note", "Verification_Status", "Attribute_Evidence"], "signal": {"accuracy_pct": 93.4, "macro_f1": 0.9, "rich_n": 109, "rich_accuracy_pct": 86.2, "rich_macro_f1": 0.76, "thin_accuracy_pct": 97.4}}/*END*/;
+const he = {REPAIR:"תיקון ובעלי מלאכה",NATURE_COMMUNITY:"גינות וקהילה",SECOND_HAND:"יד שנייה ווינטג׳",SHARING:"החלפה ושיתוף",ECO_ART:"אמנות סביבתית",FOOD_RESCUE:"הצלת מזון",SUSTAINABLE_SHOPPING:"קנייה מקיימת"};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $ = id => document.getElementById(id);
+const b = D.baseline, s = D.signal, q = D.duplicates, o = D.outliers;
+
+$("headline").textContent = `הטקסט של המקום מנבא את הקטגוריה ב-${s.accuracy_pct}%, מול baseline של ${b.accuracy_pct}%`;
+$("lede").innerHTML = `בדקנו את <b>${D.rows}</b> הרשומות של ReCircle לפני שבונים מסווג. יש סיגנל חזק, אבל חלק ממנו מגיע מתיאורים שחוזרים כתבנית. על תיאורים עשירים בלבד הדיוק הוא <b>${s.rich_accuracy_pct}%</b>.`;
+$("figs").innerHTML = [
+  [D.rows, "שורות (אף אחת לא נמחקה)"],
+  [D.classes.length, "מחלקות ב-y"],
+  [b.accuracy_pct + "%", "baseline: תמיד " + b.class],
+  [s.accuracy_pct + "%", "מודל טקסט פשוט, חלוקה הוגנת", "hot"],
+].map(([v, l, c]) => `<div class="fg ${c || ""}"><div class="v">${esc(v)}</div><div class="l">${esc(l)}</div></div>`).join("");
+
+const maxN = D.classes[0].n;
+$("ysub").textContent = `${D.target}, 7 מחלקות. הגדולה גדולה פי ${D.imbalance_ratio} מהקטנה, ולכן נמדוד גם Macro-F1 ולא רק Accuracy.`;
+$("ybars").innerHTML = D.classes.map(c => `<div class="row"><div class="nm">${esc(he[c.class] || c.class)}<small>${esc(c.class)}</small></div>
+  <div class="track"><div class="fill" style="width:${c.n / maxN * 100}%"></div></div>
+  <div class="val">${c.n} · ${c.pct}%</div></div>`).join("");
+
+$("abars").innerHTML = D.association.map(a => `<div class="row"><div class="nm"><code>${esc(a.column)}</code><small>${esc(a.measure)}</small></div>
+  <div class="track"><div class="fill ${a.leakage ? "leak" : a.value < .4 ? "weak" : ""}" style="width:${a.value * 100}%"></div></div>
+  <div class="val">${a.value.toFixed(2)}</div></div>`).join("");
+
+$("src").textContent = D.dataset;
+const q4 = [
+  ["יש עמודת תשובה?", `כן: <code>${esc(D.target)}</code>, ${D.classes.length} מחלקות, תיוג ידני של מקומות אמיתיים`],
+  ["כמה שורות ועמודות?", `${D.rows} שורות (שורה = מקום, יוזמה או אירוע). ${D.cols_raw} עמודות, ${D.cols_clean} אחרי הסרת העמודות הריקות`],
+  ["איך התשובה מתחלקת?", D.classes.map(c => `${esc(c.class)} ${c.pct}%`).join(" · ")],
+  ["כמה חסר?", `0 חוסרים בשם, בתיאור וב-y. ${D.cols_over_50pct_missing} מתוך ${D.cols_clean} עמודות ריקות ביותר ממחצית השורות (בעיקר מאפיינים כמו קהל ומחיר)`],
+];
+$("q4").innerHTML = q4.map(([k, v]) => `<tr><td data-l="שאלה"><b>${k}</b></td><td data-l="">${v}</td></tr>`).join("");
+
+const stepHe = {"Drop fully empty columns":"הסרת עמודות ריקות לגמרי","UNKNOWN -> missing":"UNKNOWN הופך לחוסר","Strip whitespace":"ניקוי רווחים","Rows removed":"מחיקת שורות"};
+const effHe = e => e.replace("columns","עמודות").replace("values","ערכים").replace("rows kept","שורות נשארו").replace("0 rows","ללא שינוי בשורות");
+$("clean").innerHTML = D.cleaning.map(c => `<tr><td data-l="שלב">${esc(stepHe[c.step] || c.step)}</td><td data-l="על מה"><code>${esc(c.detail)}</code></td><td data-l="תוצאה" class="n">${esc(effHe(c.effect))}</td></tr>`).join("");
+$("dupnote").innerHTML = `אין שורות כפולות ואין <code>Record_ID</code> כפול. אבל ל-<b>${q.rows_sharing_description}</b> רשומות יש תיאור שחוזר ברשומה אחרת (רק ${q.unique_descriptions} תיאורים שונים), למשל ${q.top_templates[0].rows} פעמים „${esc(q.top_templates[0].text)}”. כל ${o.with_coords} הקואורדינטות בתוך העיר, ו-${o.sources_before_2022} רשומות נשענות על מקור מלפני 2022.`;
+
+const gauge = [
+  ["Baseline (תמיד " + b.class + ")", b.accuracy_pct, "weak", "Macro-F1 " + b.macro_f1],
+  ["מודל טקסט, כל הרשומות", s.accuracy_pct, "", "Macro-F1 " + s.macro_f1],
+  [`רק טקסט עשיר (${s.rich_n} רשומות)`, s.rich_accuracy_pct, "", "Macro-F1 " + s.rich_macro_f1],
+  ["רק טקסט דל או תבניתי", s.thin_accuracy_pct, "leak", "קל מדי: תבניות"],
+];
+$("gauge").innerHTML = gauge.map(([l, v, c, n]) => `<div><div class="gl"><span>${esc(l)}</span><span class="val"><b>${v}%</b> · ${esc(n)}</span></div>
+  <div class="track"><div class="fill ${c}" style="width:${v}%"></div></div></div>`).join("");
+
+$("insight").innerHTML = `<b>גילינו ש</b>הטקסט של המקום (שם, תיאור ושירותים) מספיק כדי לזהות את הקטגוריה שלו ב-${s.accuracy_pct}% מהמקרים, לעומת ${b.accuracy_pct}% בניחוש של המחלקה הנפוצה. אבל כמחצית מהתיאורים הם תבנית חוזרת של GIS או OSM, ולכן על תיאורים עשירים הדיוק יורד ל-${s.rich_accuracy_pct}%. המודל של M3 צריך לנצח <b>${b.accuracy_pct}%</b>, ולהשתפר בעיקר על טקסט עשיר ועל המחלקות הקטנות.`;
+}
+</script>
