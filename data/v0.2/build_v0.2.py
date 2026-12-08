@@ -371,8 +371,10 @@ summ = (out.assign(rich=out.Text_Quality.str.startswith('rich'))
                                          needs_review=('Verification_Status', lambda s: (s == 'needs_review').sum()))
         .reindex(list(PRIMARY)).reset_index())
 summ.insert(1, 'label_he', summ.Primary_Category.map(PRIMARY))
-mapping = (out.groupby(['Category', 'Subcategory_v01', 'Primary_Category', 'Subcategory', 'Activity_Type'], dropna=False)
-           .size().reset_index(name='records'))
+# groupby(dropna=False) needs pandas 1.1+; a sentinel keeps the empty groups (sorted last) on pandas 1.0 too
+MAP_KEYS = ['Category', 'Subcategory_v01', 'Primary_Category', 'Subcategory', 'Activity_Type']
+mapping = (out[MAP_KEYS].fillna('\uffff').groupby(MAP_KEYS)
+           .size().reset_index(name='records').replace('\uffff', float('nan')))
 tax = pd.DataFrame([(k, PRIMARY[k], ' · '.join(sorted(out[out.Primary_Category == k].Subcategory.unique()))) for k in PRIMARY],
                    columns=['Primary_Category', 'label_he', 'subcategories'])
 acts = pd.DataFrame(list(ACTIVITY.items()), columns=['Activity_Type', 'label_he'])

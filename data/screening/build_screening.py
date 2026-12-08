@@ -241,5 +241,5 @@ with pd.ExcelWriter(P('recircle_screening_v0.1.xlsx')) as w:
 
 print(summ_stage)
 print(summ_crit.to_string())
-print(df.groupby(['Training_Use', 'Is_Sustainable'], dropna=False).size())
+print(df.fillna({'Is_Sustainable': '(empty)'}).groupby(['Training_Use', 'Is_Sustainable']).size())  # no dropna=False: pandas 1.0
 print('OSM matched to v0.2:', (B.In_ReCircle_v0_2 != '').sum())
