@@ -284,7 +284,7 @@ TODO: למלא אחרי המימוש (M3)
 ## מבנה הריפו
 
 ```
-Project-X/
+ReCircle/
 ├── ReCircle.ipynb              כל הקוד של הפרויקט במחברת אחת, לפי סדר הבנייה
 ├── index.html                  דף הכניסה של GitHub Pages (מפנה לדשבורד)
 ├── CLAUDE.md                   הקשר לסוכני Claude Code שעובדים על הריפו
@@ -319,8 +319,8 @@ Project-X/
 ## התקנה ושימוש
 
 ```bash
-git clone https://github.com/alonfruend/Project-X.git
-cd Project-X
+git clone https://github.com/Technion-016834/ReCircle.git
+cd ReCircle
 ```
 
 **הרצת מחברת ה-EDA:** הנתונים כבר בריפו, ואין צורך בהורדה. מתקינים את הספריות בסביבה וירטואלית (`.venv` כבר מופיעה ב-`.gitignore`):
