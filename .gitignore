@@ -3,5 +3,20 @@ __pycache__/
 *_backup_*.html
 .DS_Store
 ~$*
-notebook_outputs/
+
+# Python envs and notebooks
+.venv/
+venv/
+env/
 .ipynb_checkpoints/
+
+# Secrets
+.env
+
+# Editors / OS
+.vscode/
+.idea/
+Thumbs.db
+
+# ReCircle.ipynb outputs
+notebook_outputs/
