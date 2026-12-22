@@ -26,7 +26,7 @@ warnings.filterwarnings("ignore")
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 PAGE = os.path.join(ROOT, "docs", "methods_demo.html")
 Y = "Primary_Category"
-TREE_DEPTH = 8     # chosen on train in notebooks/M3_models.ipynb
+TREE_DEPTH = 12    # chosen on train in notebooks/M3_models.ipynb
 
 
 def ints(a, scale):
