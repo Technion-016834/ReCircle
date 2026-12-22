@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>איך כל שיטה מחליטה</title>
-<meta name="claude:search" content="Interactive Hebrew explainer that shows how five text classification methods decide the category of a place: majority baseline, keyword rule, logistic regression, decision tree and random forest. Pick one of 102 test places or type your own text, and every method runs live with highlighted letters, bars and 300 voting trees. Green recycling look.">
+<meta name="claude:search" content="Interactive Hebrew explainer that shows how five text classification methods decide the category of a place: majority baseline, keyword rule, logistic regression, decision tree and random forest. Pick one of 102 test places or type your own text, and every method runs live with highlighted letters, bars, 300 voting trees, and a confusion matrix where every error has the same cost. Green recycling look.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
@@ -55,6 +55,16 @@ button:hover{background:#ffffff3d}
 .key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-left:6px}
 ol{margin:0;padding-inline-start:22px}li{margin-bottom:5px}
 .pc{unicode-bidi:isolate;font-weight:700;background:light-dark(#dbe7e0,#22332b);border-radius:3px;padding:1px 6px;white-space:pre}
+#cmm{border:1px solid var(--line);margin-bottom:14px}
+#cm{border-collapse:collapse;width:100%;table-layout:fixed;font-size:15px}
+#cm th{font-weight:400;font-size:14px;padding:3px}
+#cm thead th{height:8.4em;vertical-align:bottom}
+#cm thead span{writing-mode:vertical-rl;white-space:nowrap}
+#cm tbody th{text-align:start}
+#cm col:first-child{width:7.4em}
+#cm td{border:1px solid var(--line);text-align:center;height:36px;font-weight:700;font-variant-numeric:tabular-nums}
+#cm .r{background:light-dark(#d5f0dd,#16492f)}
+#cm .e{background:light-dark(#ffd0c6,#7a2415)}
 .alt .pc,.alt .track{background:light-dark(#d3e2d9,#2a3d33)}
 </style>
 </head>
@@ -114,6 +124,20 @@ ol{margin:0;padding-inline-start:22px}li{margin-bottom:5px}
   <p>102 מקומות שלא השתתפו באימון. מקום אחד לא מראה איזו שיטה טובה יותר, ולכן מודדים על כולם.</p>
   <div id="total"></div>
   <p class="note">הפער בין Logistic Regression לכלל קטן מכדי לקבוע בוודאות מי טוב יותר. המודלים למדו מ-201 מקומות בלבד, ולכן על טקסט חופשי שתכתבו הם עלולים לטעות יותר.</p>
+</div></section>
+
+<section class="band" id="cost"><div class="wrap">
+  <h2>מחיר הטעות אחיד: כל טעות עולה 1</h2>
+  <p>בכל טעות קורה אותו דבר: שלחנו משתמש למקום הלא נכון. לכן אין העדפה בין סוגי טעויות או בין קטגוריות. לא משנה איזו קטגוריה התבלבלה באיזו, המחיר זהה, והמחיר הכולל של שיטה הוא פשוט מספר הטעויות שלה.</p>
+  <div class="two">
+    <div><h3>המחיר הכולל ב-test (פחות = טוב יותר)</h3><div id="costs"></div><p class="verdict" id="vcost"></p></div>
+    <div>
+      <label for="cmm">איפה הטעויות של</label><select id="cmm"></select>
+      <table id="cm"></table>
+      <p class="note">שורה = הקטגוריה הרשומה. עמודה = מה שהשיטה אמרה. ירוק = צדק, אדום = טעות. כל טעות נספרת כ-1, בכל תא.</p>
+      <p id="vcm"></p>
+    </div>
+  </div>
 </div></section>
 
 <script>
@@ -241,6 +265,18 @@ $('ex').onclick=e=>{const id=e.target.dataset.id;if(id)choose(id)};
 $('place').onchange=e=>{if(e.target.value)choose(e.target.value);else{$('txt').value='';truth=null;render();$('txt').focus()}};
 $('txt').oninput=()=>{truth=null;$('place').value='';render()};
 $('total').innerHTML=M.map((m,i)=>[m,D.places.filter(p=>p.py[i]===p.y).length]).map(([m,n])=>`<div class="row" style="grid-template-columns:10.5em minmax(0,1fr) 3em"><span>${m}</span><div class="track"><div class="fill" style="width:${100*n/D.places.length}%;background:var(--g)"></div></div><b class="num">${n}</b></div>`).join('');
+// ---- uniform cost: every error counts 1 ----
+const T=D.places.length,errs=M.map((m,i)=>D.places.filter(p=>p.py[i]!==p.y).length);
+$('costs').innerHTML=M.map((m,i)=>`<div class="row" style="grid-template-columns:10.5em minmax(0,1fr) 3em"><span>${m}</span><div class="track"><div class="fill" style="width:${100*errs[i]/Math.max(...errs)}%;background:var(--red)"></div></div><b class="num">${errs[i]}</b></div>`).join('');
+$('vcost').innerHTML=`<b>${M[argmax(errs.map(e=>-e))]}</b> עולה הכי מעט: ${Math.min(...errs)} טעויות מתוך ${T} מקומות. הכלל שלנו עולה ${errs[1]}.`;
+$('cmm').innerHTML=M.map((m,i)=>`<option value="${i}">${m}</option>`).join('');
+function matrix(){
+  const i=+$('cmm').value,m=C.map(()=>Array(N).fill(0));D.places.forEach(p=>m[p.y][p.py[i]]++);
+  $('cm').innerHTML='<colgroup><col></colgroup><thead><tr><td style="border:0"></td>'+C.map((_,c)=>`<th scope="col"><span>${he(c)}</span></th>`).join('')+'</tr></thead><tbody>'+m.map((row,y)=>`<tr><th scope="row">${he(y)}</th>${row.map((v,c)=>`<td class="${v?(y===c?'r':'e'):''}">${v||''}</td>`).join('')}</tr>`).join('')+'</tbody>';
+  const top=m.flatMap((row,y)=>row.map((v,c)=>[y===c?0:v,y,c])).sort((a,b)=>b[0]-a[0])[0];
+  $('vcm').innerHTML=`הבלבול הנפוץ ביותר: ${he(top[1])} שסווגה כ"${he(top[2])}", <b>${top[0]} מתוך ${errs[i]} טעויות</b>.`;
+}
+$('cmm').onchange=matrix;$('cmm').value='2';matrix();
 window.demo={classify,places:D.places};
 choose(EX[0][0]);
 }
