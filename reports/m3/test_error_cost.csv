@@ -1,0 +1,7 @@
+﻿method,errors,near (1),regular (2),severe (3),total cost,cost per 100 places
+Baseline: always REPAIR,70.0,0.0,0.0,70.0,210.0,205.9
+Keyword rule,15.0,2.0,5.0,8.0,36.0,35.3
+Logistic Regression,12.0,1.0,8.0,3.0,26.0,25.5
+Naive Bayes,16.0,5.0,7.0,4.0,31.0,30.4
+Random Forest,19.0,8.0,8.0,3.0,33.0,32.4
+Logistic Regression + Price_Level,13.0,2.0,7.0,4.0,28.0,27.5
