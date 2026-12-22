@@ -42,6 +42,7 @@
 | בדיקת הנתונים ב-GitHub Pages (אותו דף) | https://alonfruend.github.io/Project-X/docs/data_check.html |
 | **📓 מחברת ה-EDA** | [notebooks/EDA_ReCircle.ipynb](notebooks/EDA_ReCircle.ipynb) |
 | **📓 מחברת השוואת המודלים (M3)** | [notebooks/M3_models.ipynb](notebooks/M3_models.ipynb) |
+| **הדגמה: איך כל שיטה מחליטה (M3)** | [docs/methods_demo.html](docs/methods_demo.html) (להוריד ולפתוח בדפדפן) |
 | דשבורד ההמלצות (האתר) | https://alonfruend.github.io/Project-X/ |
 | הדשבורד כ-Artifact ב-claude.ai | https://claude.ai/artifact/NLnKSnUFaCKoPxzC7LFcAr |
 | מפת כל הרשומות (v0.1) | https://alonfruend.github.io/Project-X/maps/recircle_map.html |
@@ -397,6 +398,7 @@ ReCircle/
 │   └── M3_models.ipynb          השוואת ה-Baseline, הכלל ושלושה מודלים על test
 ├── scripts/
 │   ├── data_summary.py          מחשב את מספרי בדיקת הנתונים ל-reports/ ולארטיפקט
+│   ├── build_methods_demo.py    מאמן את המודלים ומטמיע אותם ב-docs/methods_demo.html
 │   ├── keyword_rule.py          Baseline 2: כלל מילות מפתח לכל קטגוריה, בלי למידה
 │   └── m3_split.py              החלוקה ל-train ול-test לפי קבוצות
 ├── reports/
@@ -420,6 +422,7 @@ ReCircle/
 │   └── cards/                   גלריית כרטיסי מידע ולוגו
 └── docs/
     ├── data_check.html          ארטיפקט בדיקת הנתונים (M2)
+    ├── methods_demo.html        הדגמה אינטראקטיבית של ה-Baseline, הכלל ושלושת המודלים (M3)
     ├── spec_v0.1.md             מסמך האפיון הראשוני (6 קטגוריות, לפני הטקסונומיה של v0.2)
     └── ReCircle_presentation.pptx
 ```
