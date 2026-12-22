@@ -17,7 +17,7 @@ import pandas as pd
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
-from sklearn.naive_bayes import ComplementNB
+from sklearn.tree import DecisionTreeClassifier
 
 import keyword_rule as kr
 from m3_split import train_test_mask
@@ -26,6 +26,7 @@ warnings.filterwarnings("ignore")
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 PAGE = os.path.join(ROOT, "docs", "methods_demo.html")
 Y = "Primary_Category"
+TREE_DEPTH = 8     # chosen on train in notebooks/M3_models.ipynb
 
 
 def ints(a, scale):
@@ -53,25 +54,25 @@ def main():
     tfidf = TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 4), min_df=2)
     A, B = tfidf.fit_transform(train["text"]), tfidf.transform(test["text"])
     lr = LogisticRegression(max_iter=2000, C=5, class_weight="balanced").fit(A, train[Y])
-    nb = ComplementNB().fit(A, train[Y])
+    tree = DecisionTreeClassifier(max_depth=TREE_DEPTH, class_weight="balanced", random_state=0).fit(A, train[Y])
     rf = RandomForestClassifier(n_estimators=300, class_weight="balanced", random_state=0).fit(A, train[Y])
     classes = lr.classes_.tolist()
-    assert classes == nb.classes_.tolist() == rf.classes_.tolist()
+    assert classes == tree.classes_.tolist() == rf.classes_.tolist()
 
     majority = train[Y].value_counts().index[0]
     answers = {"base": [majority] * len(test), "rule": kr.predict(test)[0],
-               "lr": lr.predict(B), "nb": nb.predict(B), "rf": rf.predict(B)}
+               "lr": lr.predict(B), "tree": tree.predict(B), "rf": rf.predict(B)}
     code = {c: i for i, c in enumerate(classes)}
     places = []
     for i, (rid, name, text, y) in enumerate(zip(test["Record_ID"], test["Name"], test["text"], test[Y])):
         places.append({"id": rid, "name": name, "text": re.sub(r"[\s|]+$", "", text), "y": code[y],
-                       "py": [code[answers[m][i]] for m in ("base", "rule", "lr", "nb", "rf")]})
+                       "py": [code[answers[m][i]] for m in ("base", "rule", "lr", "tree", "rf")]})
     data = {
         "classes": classes, "train": [int((train[Y] == c).sum()) for c in classes],
         "keywords": kr.KEYWORDS, "priority": kr.PRIORITY, "fallback": kr.FALLBACK,
         "vocab": sorted(tfidf.vocabulary_, key=tfidf.vocabulary_.get), "idf": ints(tfidf.idf_, 1e6),
         "lr": [ints(w, 1e4) for w in lr.coef_], "lr0": ints(lr.intercept_, 1e4),
-        "nb": [ints(w, 1e4) for w in nb.feature_log_prob_],
+        "tree": export_tree(tree.tree_),
         "rf": [export_tree(t.tree_) for t in rf.estimators_], "places": places,
     }
     blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
