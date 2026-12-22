@@ -1,0 +1,7 @@
+# For streamlit_app.py (Python 3.11 to 3.13). scikit-learn must stay the version
+# that saved model/pipeline.joblib; after changing it run scripts/train_pipeline.py.
+streamlit==1.69.0
+scikit-learn==1.7.2
+joblib==1.5.2
+numpy==2.3.5
+pandas==2.3.3
