@@ -34,6 +34,7 @@ st.markdown("""<style>
 @import url('https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@700&display=swap');
 .stApp, .stApp p, .stApp label, .stApp input, .stApp textarea, .stApp button {font-family: Assistant, "Segoe UI", Arial, sans-serif}
 .stMain, .stMain input, .stMain textarea {direction: rtl; text-align: right}
+.stMain .stMarkdown, .stMain .stMarkdown * {text-align: right}
 .stMain h1, .stMain h2, .stMain h3 {font-family: Rubik, Arial, sans-serif; text-align: right}
 .stMain [data-testid="InputInstructions"] {display: none}
 .answer {font: 700 2.6rem/1.15 Rubik, Arial, sans-serif; color: #0a7a45; margin: .2rem 0}
