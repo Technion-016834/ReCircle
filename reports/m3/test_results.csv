@@ -1,0 +1,7 @@
+﻿method,accuracy,macro_F1,balanced_acc,kappa,accuracy_rich,macro_F1_rich,correct,same_answer_as_rule
+Baseline: always REPAIR,0.314,0.068,0.143,0.0,0.053,0.014,32,0.353
+Keyword rule,0.853,0.768,0.78,0.813,0.711,0.678,87,1.0
+Logistic Regression,0.882,0.822,0.849,0.851,0.789,0.696,90,0.775
+Naive Bayes,0.843,0.683,0.673,0.798,0.684,0.563,86,0.765
+Random Forest,0.863,0.791,0.795,0.827,0.737,0.617,88,0.784
+Logistic Regression + Price_Level,0.873,0.815,0.828,0.838,0.816,0.714,89,0.775
