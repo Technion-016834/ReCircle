@@ -1,5 +1,5 @@
 ﻿method,places,correct,accuracy,macro_F1,kappa,accuracy_rich,accuracy_thin
-Primary_Category (label used for training),102,81,0.794,0.628,0.745,0.632,0.891
+Primary_Category (label used for training),102,83,0.814,0.65,0.768,0.684,0.891
 Baseline: always REPAIR,102,26,0.255,0.051,0.0,0.053,0.375
-Keyword rule,102,70,0.686,0.484,0.61,0.447,0.828
-Logistic Regression,102,75,0.735,0.573,0.675,0.553,0.844
+Keyword rule,102,72,0.706,0.502,0.633,0.5,0.828
+Logistic Regression,102,76,0.745,0.591,0.686,0.579,0.844
