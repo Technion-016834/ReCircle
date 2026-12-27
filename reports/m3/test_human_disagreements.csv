@@ -1,0 +1,28 @@
+﻿Record_ID,Name,Text_Quality,Primary_Category,Model,True_Category
+RC-0071,מתפרה - שדרות ירושלים 50,thin,REPAIR,REPAIR,ECO_ART
+RC-0073,מתפרה - ניצנה 11,thin,REPAIR,REPAIR,ECO_ART
+RC-0074,מתפרה - הגימנסיה העברית 2,thin,REPAIR,REPAIR,ECO_ART
+RC-0126,מתפרה - נחלת בנימין 93,thin,REPAIR,REPAIR,ECO_ART
+RC-0130,המתפרה של בן,thin,REPAIR,REPAIR,ECO_ART
+RC-0138,זיתוני לולאות וכפתורים,thin,REPAIR,REPAIR,ECO_ART
+RC-0173,המזווה הקהילתי של כפר שלם,templated,FOOD_RESCUE,SHARING,FOOD_RESCUE
+RC-0174,מקרר קהילתי דיזיפרידג',templated,FOOD_RESCUE,SHARING,SUSTAINABLE_SHOPPING
+RC-0176,ארון שכונת כיכר המדינה - ״ארון הפלאות״,templated,SHARING,SECOND_HAND,SHARING
+RC-0179,הבוטיק- המרכז הגאה,thin,SHARING,NATURE_COMMUNITY,SHARING
+RC-0192,"הבאר הפתוחה-מקיימים יחד-עם בי""ס נופים",rich,NATURE_COMMUNITY,ECO_ART,NATURE_COMMUNITY
+RC-0195,המסע לארץ החפצים האבודים,rich,ECO_ART,SUSTAINABLE_SHOPPING,SHARING
+RC-0197,הצימבוזיון,rich,NATURE_COMMUNITY,SUSTAINABLE_SHOPPING,ECO_ART
+RC-0199,סדנת מיומנות תפירה ותיקונים,rich,REPAIR,REPAIR,ECO_ART
+RC-0206,יש לך מה ללבוש!,rich,SHARING,SUSTAINABLE_SHOPPING,ECO_ART
+RC-0209,קורס מסע בממלכת הפטריות,rich,NATURE_COMMUNITY,REPAIR,NATURE_COMMUNITY
+RC-0212,משחקי אדמה בגינה קהילתית יפו ד',rich,NATURE_COMMUNITY,NATURE_COMMUNITY,ECO_ART
+RC-0215,אוטובגד ויריד צעצועים יד שנייה שכונתי,rich,SECOND_HAND,SECOND_HAND,NATURE_COMMUNITY
+RC-0222,קייטנת חנוכה 2026 במרכז הקיימות,rich,NATURE_COMMUNITY,SUSTAINABLE_SHOPPING,SECOND_HAND
+RC-0224,"אקופילוסופיה - ד""ר אליק פלמן",rich,NATURE_COMMUNITY,SUSTAINABLE_SHOPPING,ECO_ART
+RC-0255,יריד יד שנייה ויין באנטיליה,rich_paraphrased,SECOND_HAND,SECOND_HAND,FOOD_RESCUE
+RC-0259,תערוכת Planet - הגלריה האוניברסיטאית,rich_paraphrased,ECO_ART,ECO_ART,NATURE_COMMUNITY
+RC-0266,שווה תיקון - אירוע תיקונים קהילתי בהתחייה 14,rich_paraphrased,REPAIR,SECOND_HAND,REPAIR
+RC-0269,לימונדה,rich_paraphrased,SECOND_HAND,SECOND_HAND,REPAIR
+RC-0288,שוק האיכרים בנמל תל אביב,rich_paraphrased,SUSTAINABLE_SHOPPING,SUSTAINABLE_SHOPPING,NOT_SUSTAINABLE
+RC-0289,שרונה גרין מרקט,rich_paraphrased,SUSTAINABLE_SHOPPING,SUSTAINABLE_SHOPPING,NOT_SUSTAINABLE
+RC-0293,Petitzen,rich_paraphrased,SUSTAINABLE_SHOPPING,SUSTAINABLE_SHOPPING,ECO_ART
