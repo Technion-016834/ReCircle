@@ -2,10 +2,18 @@
 
 The target the models were trained on is Primary_Category. This compares the
 same predictions with the labels a person gave each place
-(data/ground_truth/ground_truth_v0.2.csv). Nothing is trained or tuned here.
+(data/ground_truth/ground_truth_v0.2.csv).
 NOT_SUSTAINABLE is a human answer that no method can give, so it counts as an error.
 
-Writes reports/m3/test_vs_human.csv and reports/m3/test_human_disagreements.csv.
+Part 1: the 102 test places, with the saved model. Nothing is trained.
+Part 2: the 103 places labeled last (RC-0201 to RC-0303, nearly all with rich text).
+68 of them are in train, so the saved model has seen them. Instead the same Pipeline is
+trained on Primary_Category in grouped 5-fold cross-validation over all 303 rows, so each
+place is answered by a model that saw neither it nor its duplicates. Repeated with 5 seeds.
+Settings are the ones already chosen in M3; nothing is tuned on these results.
+
+Writes test_vs_human.csv, test_human_disagreements.csv, rich103_vs_human.csv and
+rich103_predictions.csv to reports/m3/.
 Run it with the versions in requirements.txt: python scripts/eval_ground_truth.py
 """
 import json
@@ -16,9 +24,48 @@ import pandas as pd
 from sklearn.metrics import accuracy_score, cohen_kappa_score, f1_score
 
 import keyword_rule
+from m3_split import grouped_folds, make_groups
+from train_pipeline import make_pipeline
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 OUT = os.path.join(ROOT, "reports", "m3")
+LAST_LABELED = "RC-0201"  # first of the 103 places labeled on 2026-12-27
+SEEDS = range(5)
+
+
+def score(y, p):
+    return {"correct": int((p == y).sum()), "accuracy": accuracy_score(y, p),
+            "macro_F1": f1_score(y, p, average="macro", labels=sorted(y.unique()), zero_division=0),
+            "kappa": cohen_kappa_score(y, p)}
+
+
+def rich103(df, human):
+    data = df.merge(human, on="Record_ID", how="left", validate="one_to_one")
+    groups = make_groups(data)
+    part = data["Record_ID"] >= LAST_LABELED
+    assert part.sum() == 103 and data.loc[part, "True_Category"].notnull().all()
+    assert not set(groups[part]) & set(groups[~part])
+    y = data.loc[part, "True_Category"]
+    rows, answers = [], data.loc[part, ["Record_ID", "Name", "Text_Quality", "Primary_Category", "True_Category"]].copy()
+    fixed = {"Baseline: always REPAIR": pd.Series("REPAIR", index=y.index),
+             "Keyword rule": pd.Series(keyword_rule.predict(data)[0], index=data.index)[part],
+             "Primary_Category (label used for training)": data.loc[part, "Primary_Category"]}
+    for name, p in fixed.items():
+        rows.append(dict(method=name, seed="", **score(y, p)))
+    answers["Keyword_Rule"] = fixed["Keyword rule"]
+    for seed in SEEDS:
+        fold = grouped_folds(data["Primary_Category"], groups, 5, seed)
+        pred = pd.Series(index=data.index, dtype=object)
+        for k in range(5):
+            train, held = data[fold != k], data[fold == k]
+            pred[fold == k] = make_pipeline().fit(train[["text"]], train["Primary_Category"]).predict(held[["text"]])
+        rows.append(dict(method="Logistic Regression (out of fold)", seed=seed, **score(y, pred[part])))
+        answers["Model_seed_%d" % seed] = pred[part]
+    out = pd.DataFrame(rows).round(3)
+    out.to_csv(os.path.join(OUT, "rich103_vs_human.csv"), index=False, encoding="utf-8-sig")
+    answers.to_csv(os.path.join(OUT, "rich103_predictions.csv"), index=False, encoding="utf-8-sig")
+    print("\nThe 103 places labeled last:")
+    print(out.to_string(index=False))
 
 
 def main():
@@ -60,6 +107,8 @@ def main():
     wrong[cols].to_csv(os.path.join(OUT, "test_human_disagreements.csv"), index=False, encoding="utf-8-sig")
     print("model differs from the human label on %d places, %d of them where Primary_Category also differs"
           % (len(wrong), (wrong["Primary_Category"] != wrong["True_Category"]).sum()))
+
+    rich103(df, human)
 
 
 if __name__ == "__main__":

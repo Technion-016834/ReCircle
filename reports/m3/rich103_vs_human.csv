@@ -1,0 +1,9 @@
+﻿method,seed,correct,accuracy,macro_F1,kappa
+Baseline: always REPAIR,,8,0.078,0.018,0.0
+Keyword rule,,64,0.621,0.459,0.508
+Primary_Category (label used for training),,80,0.777,0.612,0.706
+Logistic Regression (out of fold),0,72,0.699,0.495,0.595
+Logistic Regression (out of fold),1,71,0.689,0.495,0.585
+Logistic Regression (out of fold),2,74,0.718,0.523,0.618
+Logistic Regression (out of fold),3,77,0.748,0.589,0.659
+Logistic Regression (out of fold),4,71,0.689,0.506,0.584
